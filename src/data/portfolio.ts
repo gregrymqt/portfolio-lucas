@@ -51,6 +51,7 @@ export interface ContactInfo {
 }
 
 const WHATSAPP_NUMBER = '5513997867752';
+export const SINCROSHOP_APP_URL = 'https://app.sincroshop.com.br';
 
 export function buildWhatsAppUrl(message: string): string {
   return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
@@ -204,8 +205,8 @@ export const PROJECTS: ProjectItem[] = [
     description:
       'Plataforma multi-tenant que extrai produtos via URL, enriquece títulos/descrições com IA para SEO e publica direto na Nuvemshop.',
     tags: ['.NET 9', 'React 19', 'PostgreSQL RLS', 'Redis 7', 'Stripe'],
-    href: '#sincroshop',
-    ctaLabel: 'Ver planos do Piloto',
+    href: SINCROSHOP_APP_URL,
+    ctaLabel: 'Acessar SincroShop',
     featured: true,
   },
   {

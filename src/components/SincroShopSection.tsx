@@ -1,5 +1,5 @@
 import { ArrowRight, ArrowUpRight, Check, Crown, Gift, Sparkles } from 'lucide-react';
-import { SINCROSHOP_PLANS, SINCROSHOP_STEPS } from '../data/portfolio';
+import { SINCROSHOP_APP_URL, SINCROSHOP_PLANS, SINCROSHOP_STEPS } from '../data/portfolio';
 
 export function SincroShopSection() {
   return (
@@ -30,6 +30,17 @@ export function SincroShopSection() {
             Um copiloto de IA que extrai produtos por URL, reescreve títulos e descrições com foco em SEO e
             publica automaticamente no catálogo da sua loja — ou exporta em CSV quando preferir.
           </p>
+          <div className="mt-6">
+            <a
+              href={SINCROSHOP_APP_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 rounded-xl border border-[var(--border-accent)] bg-[var(--accent-soft)] px-4 py-2.5 text-sm font-semibold text-[#93c5fd] transition-colors hover:bg-[var(--accent-primary)] hover:text-white"
+            >
+              Acessar plataforma SincroShop
+              <ArrowUpRight aria-hidden="true" className="size-4" />
+            </a>
+          </div>
         </header>
 
         <ol className="mt-12 grid gap-4 md:grid-cols-3">
