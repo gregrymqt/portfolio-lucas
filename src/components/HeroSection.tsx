@@ -8,7 +8,7 @@ import {
   Sparkles,
   Wand2,
 } from 'lucide-react';
-import { CONTACT_INFO, TECH_STACK } from '../data/portfolio';
+import { CONTACT_INFO, SINCROSHOP_APP_URL, TECH_STACK } from '../data/portfolio';
 
 export function HeroSection() {
   return (
@@ -50,11 +50,14 @@ export function HeroSection() {
 
           <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
             <a
-              href="#sincroshop"
+              href={SINCROSHOP_APP_URL}
+              target="_blank"
+              rel="noopener noreferrer"
               className="inline-flex items-center justify-center gap-2 rounded-lg bg-[var(--accent-primary)] px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-[rgba(37,99,235,0.28)] transition-colors hover:bg-[var(--accent-hover)]"
             >
               <Sparkles aria-hidden="true" className="size-4" />
               Testar o SincroShop (Piloto)
+              <ArrowUpRight aria-hidden="true" className="size-4" />
             </a>
             <a
               href={CONTACT_INFO.whatsappBase}

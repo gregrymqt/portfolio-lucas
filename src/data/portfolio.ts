@@ -91,7 +91,7 @@ export const SINCROSHOP_STEPS: SincroShopStep[] = [
     step: '01',
     title: 'Cole a URL do fornecedor',
     description:
-      'Informe o link do produto ou concorrente. O motor de extração coleta fotos, variações, preços e atributos automaticamente.',
+      'Informe o link do produto no site do fornecedor. O motor de extração coleta fotos, variações, preços e atributos automaticamente.',
   },
   {
     step: '02',
