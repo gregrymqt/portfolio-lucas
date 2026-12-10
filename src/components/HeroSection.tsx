@@ -1,4 +1,13 @@
-import { ArrowUpRight, MessageCircle, ShieldCheck, Sparkles } from 'lucide-react';
+import {
+  ArrowRight,
+  ArrowUpRight,
+  CheckCircle2,
+  Link2,
+  MessageCircle,
+  ShieldCheck,
+  Sparkles,
+  Wand2,
+} from 'lucide-react';
 import { CONTACT_INFO, TECH_STACK } from '../data/portfolio';
 
 export function HeroSection() {
@@ -29,14 +38,14 @@ export function HeroSection() {
           <h1 className="mt-6 text-4xl font-bold leading-[1.05] tracking-tight text-[var(--text-primary)] sm:text-5xl lg:text-6xl">
             Lucas Souza
             <span className="mt-3 block bg-gradient-to-r from-[#60a5fa] via-[#93c5fd] to-[#e0f2fe] bg-clip-text text-2xl font-semibold text-transparent sm:text-3xl">
-              Engenharia Full Stack que gera receita
+              Produtos do fornecedor na Nuvemshop com IA em minutos
             </span>
           </h1>
 
           <p className="mt-6 max-w-xl text-base leading-relaxed text-[var(--text-secondary)] sm:text-lg">
-            Desenvolvo aplicações web de ponta a ponta em <strong className="font-semibold text-[var(--text-primary)]">.NET 9, React 19 e PostgreSQL</strong> — e criei o{' '}
-            <strong className="font-semibold text-[var(--text-primary)]">SincroShop</strong>, um copiloto de IA que
-            encontra produtos, reescreve com SEO e publica direto na Nuvemshop.
+            Criador do <strong className="font-semibold text-[var(--text-primary)]">SincroShop</strong> e
+            Engenheiro Full Stack. Cole a URL do fornecedor e publique produtos com fotos, variações e
+            descrições otimizadas para SEO direto na sua loja — além de sistemas web sob medida.
           </p>
 
           <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
@@ -65,46 +74,65 @@ export function HeroSection() {
           </p>
         </div>
 
-        {/* Para usar uma foto real, troque este bloco por <img src="/avatar.jpg" alt="Lucas Souza" />. */}
+        {/* Para substituir por um print real, troque este card por <img src="/sincroshop-preview.png" alt="Painel do SincroShop" />. */}
         <div className="relative mx-auto w-full max-w-md lg:max-w-none">
           <div
             aria-hidden="true"
             className="absolute -inset-4 -z-10 rounded-[2rem] bg-[radial-gradient(60%_60%_at_70%_10%,rgba(59,130,246,0.32),transparent_70%)] blur-2xl"
           />
-          <figure className="overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[rgba(12,19,34,0.9)] shadow-2xl shadow-black/50 backdrop-blur">
-            <div className="flex items-center gap-2 border-b border-[var(--border-subtle)] bg-white/[0.02] px-4 py-3">
-              <span aria-hidden="true" className="size-2.5 rounded-full bg-[#f87171]/80" />
-              <span aria-hidden="true" className="size-2.5 rounded-full bg-[#fbbf24]/80" />
-              <span aria-hidden="true" className="size-2.5 rounded-full bg-[#34d399]/80" />
-              <figcaption className="ml-2 font-mono text-xs text-[var(--text-muted)]">
-                sincroshop — piloto fechado
-              </figcaption>
+          <figure className="overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[rgba(12,19,34,0.92)] shadow-2xl shadow-black/50 backdrop-blur">
+            <div className="flex items-center justify-between gap-2 border-b border-[var(--border-subtle)] bg-white/[0.02] px-4 py-3">
+              <div className="flex items-center gap-2">
+                <span aria-hidden="true" className="size-2.5 rounded-full bg-[#f87171]/80" />
+                <span aria-hidden="true" className="size-2.5 rounded-full bg-[#fbbf24]/80" />
+                <span aria-hidden="true" className="size-2.5 rounded-full bg-[#34d399]/80" />
+                <figcaption className="ml-1.5 text-xs font-medium text-[var(--text-muted)]">
+                  app.sincroshop.com.br
+                </figcaption>
+              </div>
+              <span className="rounded-full bg-emerald-500/15 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-300">
+                Ao vivo
+              </span>
             </div>
 
-            <div className="space-y-4 px-4 py-5 font-mono text-[13px] leading-relaxed sm:px-5">
-              <div>
-                <p className="text-[var(--text-primary)]">
-                  <span className="text-[#60a5fa]">$</span> sincroshop extract
+            <div className="space-y-3.5 p-4 sm:p-5">
+              <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-base)] p-3.5">
+                <div className="flex items-center justify-between gap-2 text-[11px] font-semibold uppercase tracking-wider text-[var(--text-muted)]">
+                  <span>Antes • Link do fornecedor</span>
+                  <Link2 aria-hidden="true" className="size-3.5 text-[#60a5fa]" />
+                </div>
+                <p className="mt-2 truncate rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 py-2 text-xs text-[var(--text-secondary)]">
+                  https://fornecedor.com/kit-utensilios-inox-12p
                 </p>
-                <p className="pl-4 break-all text-[var(--text-muted)]">
-                  https://fornecedor.com/produto-x
-                </p>
-                <p className="pl-4 text-emerald-400">
-                  ✓ 12 imagens • 4 variações • preços lidos
+                <p className="mt-2 text-xs text-[var(--text-muted)]">
+                  12 fotos • 4 variações de cor • Preço extraído
                 </p>
               </div>
-              <div>
-                <p className="text-[var(--text-primary)]">
-                  <span className="text-[#60a5fa]">$</span> sincroshop ai rewrite --seo
-                </p>
-                <p className="pl-4 text-emerald-400">✓ título e descrição otimizados (pt-BR)</p>
+
+              <div className="flex items-center justify-center gap-2 text-xs font-semibold text-[#93c5fd]">
+                <Wand2 aria-hidden="true" className="size-3.5" />
+                <span>IA SEO reescrevendo título e descrição</span>
+                <ArrowRight aria-hidden="true" className="size-3.5" />
               </div>
-              <div>
-                <p className="text-[var(--text-primary)]">
-                  <span className="text-[#60a5fa]">$</span> sincroshop publish --nuvemshop
+
+              <div className="rounded-xl border border-[var(--border-accent)] bg-[linear-gradient(145deg,rgba(37,99,235,0.14),rgba(12,19,34,0.95))] p-3.5">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-[11px] font-semibold uppercase tracking-wider text-[#bfdbfe]">
+                    Depois • Pronto na Nuvemshop
+                  </span>
+                  <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/15 px-2 py-0.5 text-[11px] font-semibold text-emerald-300">
+                    <CheckCircle2 aria-hidden="true" className="size-3" />
+                    Publicado
+                  </span>
+                </div>
+                <p className="mt-2 text-sm font-semibold leading-snug text-[var(--text-primary)]">
+                  Kit Utensílios de Cozinha Inox 12 Peças — Cabo Ergonômico
                 </p>
-                <p className="pl-4 text-emerald-400">
-                  ✓ produto publicado • 1 crédito consumido
+                <p className="mt-1 text-xs leading-relaxed text-[var(--text-secondary)]">
+                  Descrição persuasiva em pt-BR, bullets de benefícios e tags SEO aplicadas.
+                </p>
+                <p className="mt-2.5 text-[11px] font-medium text-emerald-300">
+                  1 crédito consumido apenas após confirmação
                 </p>
               </div>
             </div>
@@ -112,7 +140,7 @@ export function HeroSection() {
             <div className="flex items-center justify-between gap-3 border-t border-[var(--border-subtle)] bg-[var(--accent-soft)] px-4 py-3 text-xs sm:px-5">
               <span className="font-medium text-[#bfdbfe]">5 créditos grátis na 1ª loja conectada</span>
               <span className="rounded-full bg-[rgba(59,130,246,0.2)] px-2 py-0.5 font-semibold text-[#dbeafe]">
-                Nuvemshop
+                Sem mensalidade
               </span>
             </div>
           </figure>

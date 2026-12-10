@@ -23,7 +23,7 @@ export function SincroShopSection() {
             id="sincroshop-title"
             className="mt-5 text-3xl font-bold tracking-tight text-[var(--text-primary)] sm:text-4xl"
           >
-            Do link do concorrente ao produto publicado{' '}
+            Do link do fornecedor ao produto publicado{' '}
             <span className="text-[#60a5fa]">em minutos</span>
           </h2>
           <p className="mt-4 text-base leading-relaxed text-[var(--text-secondary)] sm:text-lg">
@@ -64,6 +64,39 @@ export function SincroShopSection() {
             </li>
           ))}
         </ol>
+
+        <div className="mt-8 grid gap-4 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 md:grid-cols-[1fr_auto_1fr] md:items-center sm:p-6">
+          <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-base)] p-4">
+            <span className="text-[11px] font-semibold uppercase tracking-wider text-[var(--text-muted)]">
+              Antes • Cadastro bruto do fornecedor
+            </span>
+            <p className="mt-2 text-sm font-medium text-[var(--text-secondary)]">
+              &ldquo;KIT 12 PCS INOX COZINHA REF 4092 PROMO&rdquo;
+            </p>
+            <p className="mt-1 text-xs text-[var(--text-muted)]">
+              Texto genérico sem SEO, especificações misturadas e fotos soltas para baixar.
+            </p>
+          </div>
+
+          <div className="flex items-center justify-center">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-accent)] bg-[var(--accent-soft)] px-3 py-1.5 text-xs font-semibold text-[#93c5fd]">
+              <Sparkles aria-hidden="true" className="size-3.5" />
+              IA SincroShop
+            </span>
+          </div>
+
+          <div className="rounded-xl border border-[var(--border-accent)] bg-[var(--bg-elevated)] p-4">
+            <span className="text-[11px] font-semibold uppercase tracking-wider text-emerald-300">
+              Depois • Publicado na Nuvemshop
+            </span>
+            <p className="mt-2 text-sm font-semibold text-[var(--text-primary)]">
+              Kit Utensílios de Cozinha Inox 12 Peças — Cabo Ergonômico
+            </p>
+            <p className="mt-1 text-xs text-[var(--text-secondary)]">
+              Copy estruturada para conversão, variações mapeadas e imagens prontas no catálogo.
+            </p>
+          </div>
+        </div>
 
         <div className="mt-8 flex flex-col gap-4 rounded-2xl border border-[var(--border-accent)] bg-[linear-gradient(120deg,rgba(37,99,235,0.18),rgba(12,19,34,0.9))] p-6 sm:flex-row sm:items-center sm:justify-between sm:p-7">
           <div className="flex items-start gap-4">
