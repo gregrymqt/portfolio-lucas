@@ -11,3 +11,8 @@
   - **Tempo paralelo T2+T3:** `211.3s` (~3.5 min) vs. estimativa solo `22–33m` (total `34–51m`); **retrabalho/conflito:** `0`.
   - **Arquivos:** legados removidos; criados/atualizados `index.html`, `src/index.css`, `src/lib/utils.ts`, `src/types/portfolio.ts`, `src/constants/portfolioAssets.ts`, `src/services/portfolioData.ts`, `src/hooks/{useTheme,useCopyFeedback}.ts`, `src/components/{PortfolioImage,Navbar,HeroSection,StackStripSection,ProjectsBentoSection,SpecialtiesSection,AboutContactSection,Footer}.tsx`, `src/App.tsx`.
   - **Validação:** `npx tsc --noEmit` (exit 0) e `npm run build -- --logLevel=silent` (`dist/index.html` e assets gerados em `2.93s`; máx. 181 linhas/arquivo; zero `any`).
+
+- **Run #4 (2026-12-11):** `pilot_only` concluído com sucesso (`T1-core-motion-three` no Antigravity; `T2-upper-motion` e `T3-lower-motion` em paralelo via `opencode run --agent builder`).
+  - **Tempo paralelo T2+T3:** `4m56s` vs. estimativa solo `16–26m`; **retrabalho/conflito:** `0`.
+  - **Arquivos:** `package.json`, `src/index.css`, `src/hooks/useScrollReveal.ts`, `src/components/HeroScene3D.tsx`, `src/components/{Navbar,HeroSection,StackStripSection,ProjectsBentoSection,SpecialtiesSection,AboutContactSection}.tsx`.
+  - **Validação:** `npx tsc --noEmit` (exit 0) e `npm run build -- --logLevel=silent` verdes.

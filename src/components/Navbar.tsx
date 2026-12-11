@@ -17,7 +17,17 @@ const WHATSAPP_URL = buildWhatsAppUrl(WHATSAPP_MESSAGE);
 export function Navbar({ theme, onToggleTheme }: NavbarProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
   const isDark = theme === 'dark';
+
+  useEffect(() => {
+    const updateScrollState = () => {
+      setIsScrolled(window.scrollY > 16);
+    };
+    updateScrollState();
+    window.addEventListener('scroll', updateScrollState, { passive: true });
+    return () => window.removeEventListener('scroll', updateScrollState);
+  }, []);
 
   useEffect(() => {
     const desktopQuery = window.matchMedia('(min-width: 768px)');
@@ -49,7 +59,17 @@ export function Navbar({ theme, onToggleTheme }: NavbarProps) {
     <header className="sticky top-0 z-40 px-3 pt-3 sm:px-5 sm:pt-4 md:px-8">
       <nav
         aria-label="Navegação principal"
-        className="mx-auto flex max-w-6xl items-center justify-between gap-2 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-3 py-2 shadow-[var(--shadow-card)] sm:px-4"
+        data-scrolled={isScrolled ? 'true' : 'false'}
+        style={{
+          backgroundColor: isScrolled
+            ? 'color-mix(in srgb, var(--bg-elevated) 82%, transparent)'
+            : 'transparent',
+        }}
+        className={`mx-auto flex max-w-6xl items-center justify-between gap-2 rounded-full border px-3 py-2 transition-[background-color,border-color,box-shadow] duration-200 ease-out sm:px-4 ${
+          isScrolled
+            ? 'border-[var(--border-subtle)] shadow-[var(--shadow-card)] backdrop-blur-xl'
+            : 'border-transparent shadow-none'
+        }`}
       >
         <div className="flex min-w-0 flex-col leading-tight">
           <span className="truncate text-sm font-bold text-[var(--text-primary)]">
@@ -63,7 +83,7 @@ export function Navbar({ theme, onToggleTheme }: NavbarProps) {
             <li key={link.href}>
               <a
                 href={link.href}
-                className="inline-flex min-h-9 items-center rounded-full px-3 py-2 text-sm font-medium text-[var(--text-secondary)] transition-colors duration-150 hover:bg-[var(--bg-pill)] hover:text-[var(--text-primary)]"
+                className="motion-btn inline-flex min-h-9 items-center rounded-full px-3 py-2 text-sm font-medium text-[var(--text-secondary)] hover:bg-[var(--bg-pill)] hover:text-[var(--text-primary)]"
               >
                 {link.label}
               </a>
@@ -77,7 +97,7 @@ export function Navbar({ theme, onToggleTheme }: NavbarProps) {
             onClick={onToggleTheme}
             aria-label={isDark ? 'Ativar tema claro' : 'Ativar tema escuro'}
             title={isDark ? 'Ativar tema claro' : 'Ativar tema escuro'}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-secondary)] transition-colors duration-150 hover:bg-[var(--bg-pill)] hover:text-[var(--text-primary)]"
+            className="motion-btn inline-flex h-10 w-10 items-center justify-center rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:bg-[var(--bg-pill)] hover:text-[var(--text-primary)]"
           >
             {isDark ? (
               <Sun className="h-4 w-4" aria-hidden="true" />
@@ -90,9 +110,9 @@ export function Navbar({ theme, onToggleTheme }: NavbarProps) {
             href={WHATSAPP_URL}
             target="_blank"
             rel="noreferrer noopener"
-            className="hidden items-center gap-2 rounded-full bg-[var(--accent-primary)] px-4 py-2.5 text-sm font-semibold text-[var(--accent-primary-fg)] transition-colors duration-150 hover:bg-[var(--accent-hover)] sm:inline-flex"
+            className="motion-btn hidden items-center gap-2 rounded-full bg-[var(--accent-primary)] px-4 py-2.5 text-sm font-semibold text-[var(--accent-primary-fg)] hover:bg-[var(--accent-hover)] sm:inline-flex"
           >
-            <MessageCircle className="h-4 w-4" aria-hidden="true" />
+            <MessageCircle className="motion-icon-shift h-4 w-4" aria-hidden="true" />
             Falar comigo
           </a>
 
@@ -102,7 +122,7 @@ export function Navbar({ theme, onToggleTheme }: NavbarProps) {
             aria-label="Abrir menu de navegação"
             aria-haspopup="dialog"
             aria-expanded={isMenuOpen}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-secondary)] transition-colors duration-150 hover:bg-[var(--bg-pill)] hover:text-[var(--text-primary)] md:hidden"
+            className="motion-btn inline-flex h-10 w-10 items-center justify-center rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:bg-[var(--bg-pill)] hover:text-[var(--text-primary)] md:hidden"
           >
             <Menu className="h-4 w-4" aria-hidden="true" />
           </button>
@@ -131,7 +151,7 @@ export function Navbar({ theme, onToggleTheme }: NavbarProps) {
               type="button"
               onClick={closeMenu}
               aria-label="Fechar menu de navegação"
-              className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-secondary)] transition-colors duration-150 hover:bg-[var(--bg-pill)] hover:text-[var(--text-primary)]"
+              className="motion-btn inline-flex h-10 w-10 items-center justify-center rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:bg-[var(--bg-pill)] hover:text-[var(--text-primary)]"
             >
               <X className="h-4 w-4" aria-hidden="true" />
             </button>
@@ -143,7 +163,7 @@ export function Navbar({ theme, onToggleTheme }: NavbarProps) {
                 <a
                   href={link.href}
                   onClick={closeMenu}
-                  className="flex min-h-11 items-center rounded-full px-3 py-2.5 text-base font-medium text-[var(--text-secondary)] transition-colors duration-150 hover:bg-[var(--bg-pill)] hover:text-[var(--text-primary)]"
+                  className="motion-btn flex min-h-11 items-center rounded-full px-3 py-2.5 text-base font-medium text-[var(--text-secondary)] hover:bg-[var(--bg-pill)] hover:text-[var(--text-primary)]"
                 >
                   {link.label}
                 </a>
@@ -156,9 +176,9 @@ export function Navbar({ theme, onToggleTheme }: NavbarProps) {
             target="_blank"
             rel="noreferrer noopener"
             onClick={closeMenu}
-            className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-[var(--accent-primary)] px-4 py-3 text-sm font-semibold text-[var(--accent-primary-fg)] transition-colors duration-150 hover:bg-[var(--accent-hover)]"
+            className="motion-btn inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-[var(--accent-primary)] px-4 py-3 text-sm font-semibold text-[var(--accent-primary-fg)] hover:bg-[var(--accent-hover)]"
           >
-            <MessageCircle className="h-4 w-4" aria-hidden="true" />
+            <MessageCircle className="motion-icon-shift h-4 w-4" aria-hidden="true" />
             Falar comigo
           </a>
         </div>

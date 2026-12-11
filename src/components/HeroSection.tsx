@@ -1,5 +1,6 @@
 import { ArrowRight, Code2, Database, MessageCircle, ShieldCheck } from 'lucide-react';
 import { HERO_CONTENT } from '../services/portfolioData';
+import { HeroScene3D } from './HeroScene3D';
 import { PortfolioImage } from './PortfolioImage';
 
 export function HeroSection() {
@@ -33,18 +34,18 @@ export function HeroSection() {
           <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:items-center">
             <a
               href="#projetos"
-              className="interactive-surface inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-[var(--accent-primary)] px-6 py-3 text-sm font-semibold text-[var(--accent-primary-fg)] transition-colors duration-150 hover:bg-[var(--accent-hover)]"
+              className="motion-btn inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-[var(--accent-primary)] px-6 py-3 text-sm font-semibold text-[var(--accent-primary-fg)] hover:bg-[var(--accent-hover)]"
             >
               {HERO_CONTENT.primaryCta}
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              <ArrowRight className="motion-icon-shift h-4 w-4" aria-hidden="true" />
             </a>
             <a
               href={HERO_CONTENT.whatsappUrl}
               target="_blank"
               rel="noreferrer noopener"
-              className="interactive-surface inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-[var(--border-strong)] bg-[var(--bg-elevated)] px-6 py-3 text-sm font-semibold text-[var(--text-primary)] transition-colors duration-150 hover:bg-[var(--bg-pill)]"
+              className="motion-btn inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-[var(--border-strong)] bg-[var(--bg-elevated)] px-6 py-3 text-sm font-semibold text-[var(--text-primary)] hover:bg-[var(--bg-pill)]"
             >
-              <MessageCircle className="h-4 w-4" aria-hidden="true" />
+              <MessageCircle className="motion-icon-shift h-4 w-4" aria-hidden="true" />
               {HERO_CONTENT.secondaryCta}
             </a>
           </div>
@@ -56,6 +57,10 @@ export function HeroSection() {
         </div>
 
         <div className="relative animate-reveal" style={{ animationDelay: '120ms' }}>
+          <div className="absolute -right-1 -top-6 z-20 h-[17rem] w-[17rem] sm:-right-3 sm:-top-8 lg:-right-6">
+            <HeroScene3D className="origin-top-right scale-75 sm:scale-100" />
+          </div>
+
           <div className="overflow-hidden rounded-3xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-2 shadow-[var(--shadow-card)]">
             <PortfolioImage
               assetKey="heroWorkstation"

@@ -1,4 +1,26 @@
+import { useScrollReveal } from '../hooks/useScrollReveal';
 import { STACK_PILLARS } from '../services/portfolioData';
+
+interface StackPillarProps {
+  pillar: string;
+  index: number;
+}
+
+function StackPillar({ pillar, index }: StackPillarProps) {
+  const { ref, revealProps } = useScrollReveal<HTMLLIElement>({ staggerMs: index * 70 });
+
+  return (
+    <li ref={ref} {...revealProps}>
+      <span className="motion-card inline-flex items-center gap-2 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-3 py-1.5 text-xs font-medium text-[var(--text-secondary)]">
+        <span
+          aria-hidden="true"
+          className="h-1 w-1 shrink-0 rounded-full bg-[var(--accent-brand)]"
+        />
+        {pillar}
+      </span>
+    </li>
+  );
+}
 
 export function StackStripSection() {
   return (
@@ -15,16 +37,8 @@ export function StackStripSection() {
         </h2>
 
         <ul className="flex flex-wrap items-center gap-2">
-          {STACK_PILLARS.map((pillar) => (
-            <li key={pillar}>
-              <span className="inline-flex items-center gap-2 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-3 py-1.5 text-xs font-medium text-[var(--text-secondary)]">
-                <span
-                  aria-hidden="true"
-                  className="h-1 w-1 shrink-0 rounded-full bg-[var(--accent-brand)]"
-                />
-                {pillar}
-              </span>
-            </li>
+          {STACK_PILLARS.map((pillar, index) => (
+            <StackPillar key={pillar} pillar={pillar} index={index} />
           ))}
         </ul>
       </div>

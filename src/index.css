@@ -152,4 +152,98 @@ section[id] {
   .interactive-surface:active {
     transform: none;
   }
+
+  .motion-card:hover,
+  .motion-card:active,
+  .motion-btn:hover,
+  .motion-btn:active {
+    transform: none;
+  }
+
+  [data-reveal="pending"] {
+    transform: none;
+  }
+}
+
+.bg-geo-mesh {
+  background-image:
+    radial-gradient(circle at 1px 1px, var(--border-subtle) 1px, transparent 0);
+  background-size: 28px 28px;
+}
+
+.motion-card {
+  transition:
+    transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 200ms ease,
+    background-color 200ms ease;
+}
+
+.motion-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--accent-brand);
+}
+
+.motion-card:active {
+  transform: scale(0.98) translateY(0);
+}
+
+.motion-btn {
+  transition:
+    transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 180ms ease,
+    background-color 180ms ease,
+    color 180ms ease;
+}
+
+.motion-btn:hover:not(:disabled):not([aria-disabled="true"]) {
+  transform: translateY(-2px);
+}
+
+.motion-btn:active:not(:disabled):not([aria-disabled="true"]) {
+  transform: scale(0.98) translateY(0);
+}
+
+.motion-btn:disabled,
+.motion-btn[aria-disabled="true"] {
+  transform: none;
+  cursor: not-allowed;
+}
+
+.motion-icon-shift {
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.motion-btn:hover:not(:disabled) .motion-icon-shift,
+.motion-btn:focus-visible .motion-icon-shift,
+.motion-card:hover .motion-icon-shift,
+.motion-card:focus-visible .motion-icon-shift {
+  transform: translateX(4px);
+}
+
+[data-reveal="pending"] {
+  opacity: 0;
+  transform: translateY(12px);
+}
+
+[data-reveal="visible"] {
+  opacity: 1;
+  transform: translateY(0);
+  transition:
+    opacity 260ms cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms),
+    transform 260ms cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms);
+}
+
+@keyframes contentSwap {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-content-swap {
+  animation: contentSwap 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }

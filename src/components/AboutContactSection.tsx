@@ -1,5 +1,6 @@
 import { Check, Copy, Github, Linkedin, MessageCircle } from 'lucide-react';
 import { useCopyFeedback } from '../hooks/useCopyFeedback';
+import { useScrollReveal } from '../hooks/useScrollReveal';
 import { ABOUT_PROFILE, CONTACT_CHANNELS } from '../services/portfolioData';
 import { cn } from '../lib/utils';
 
@@ -31,8 +32,17 @@ const JOURNEY = [
   },
 ] as const;
 
+const REVEAL_STAGGER_MS = 70;
+
 export function AboutContactSection() {
   const { copiedKey, copyText } = useCopyFeedback();
+  const { ref: aboutRef, revealProps: aboutReveal } = useScrollReveal<HTMLElement>({
+    threshold: 0.15,
+  });
+  const { ref: contactRef, revealProps: contactReveal } = useScrollReveal<HTMLElement>({
+    staggerMs: REVEAL_STAGGER_MS,
+    threshold: 0.15,
+  });
 
   return (
     <section
@@ -41,7 +51,11 @@ export function AboutContactSection() {
       className="mx-auto w-full max-w-6xl px-5 py-16 md:px-8 md:py-24"
     >
       <div className="grid grid-cols-1 gap-4 md:gap-5 lg:grid-cols-2">
-        <article className="flex flex-col gap-6 rounded-3xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-6 shadow-[var(--shadow-card)] md:p-8">
+        <article
+          ref={aboutRef}
+          {...aboutReveal}
+          className="flex flex-col gap-6 rounded-3xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-6 shadow-[var(--shadow-card)] md:p-8"
+        >
           <div className="space-y-3">
             <span className="inline-flex items-center rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 py-1 text-xs font-medium uppercase tracking-[0.14em] text-[var(--text-secondary)]">
               Sobre
@@ -80,17 +94,17 @@ export function AboutContactSection() {
             <a
               href={ABOUT_PROFILE.githubUrl}
               {...EXTERNAL_LINK}
-              className="inline-flex min-h-11 items-center gap-2 rounded-full border border-[var(--border-strong)] px-4 py-2.5 text-sm font-semibold text-[var(--text-primary)] transition-colors duration-200 hover:bg-[var(--bg-pill)]"
+              className="motion-btn inline-flex min-h-11 items-center gap-2 rounded-full border border-[var(--border-strong)] px-4 py-2.5 text-sm font-semibold text-[var(--text-primary)] hover:bg-[var(--bg-pill)]"
             >
-              <Github className="h-4 w-4" aria-hidden="true" />
+              <Github className="motion-icon-shift h-4 w-4" aria-hidden="true" />
               GitHub
             </a>
             <a
               href={ABOUT_PROFILE.linkedinUrl}
               {...EXTERNAL_LINK}
-              className="inline-flex min-h-11 items-center gap-2 rounded-full border border-[var(--border-strong)] px-4 py-2.5 text-sm font-semibold text-[var(--text-primary)] transition-colors duration-200 hover:bg-[var(--bg-pill)]"
+              className="motion-btn inline-flex min-h-11 items-center gap-2 rounded-full border border-[var(--border-strong)] px-4 py-2.5 text-sm font-semibold text-[var(--text-primary)] hover:bg-[var(--bg-pill)]"
             >
-              <Linkedin className="h-4 w-4" aria-hidden="true" />
+              <Linkedin className="motion-icon-shift h-4 w-4" aria-hidden="true" />
               LinkedIn
             </a>
           </div>
@@ -98,6 +112,8 @@ export function AboutContactSection() {
 
         <section
           id="contato"
+          ref={contactRef}
+          {...contactReveal}
           aria-labelledby="contato-heading"
           className="flex flex-col gap-6 rounded-3xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 shadow-[var(--shadow-card)] md:p-8"
         >
@@ -144,18 +160,23 @@ export function AboutContactSection() {
                       isCopied ? `${channel.label} copiado` : `Copiar ${channel.label}`
                     }
                     className={cn(
-                      'inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-full border px-3.5 py-2 text-xs font-semibold transition-colors duration-200',
+                      'motion-btn inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-full border px-3.5 py-2 text-xs font-semibold',
                       isCopied
                         ? 'border-[var(--accent-brand)] bg-[var(--accent-soft)] text-[var(--accent-brand)]'
                         : 'border-[var(--border-strong)] text-[var(--text-secondary)] hover:bg-[var(--bg-pill)]'
                     )}
                   >
-                    {isCopied ? (
-                      <Check className="h-3.5 w-3.5" aria-hidden="true" />
-                    ) : (
-                      <Copy className="h-3.5 w-3.5" aria-hidden="true" />
-                    )}
-                    {isCopied ? 'Copiado!' : 'Copiar'}
+                    <span
+                      key={isCopied ? 'copied' : 'idle'}
+                      className="animate-content-swap inline-flex items-center gap-1.5"
+                    >
+                      {isCopied ? (
+                        <Check className="h-3.5 w-3.5" aria-hidden="true" />
+                      ) : (
+                        <Copy className="h-3.5 w-3.5" aria-hidden="true" />
+                      )}
+                      {isCopied ? 'Copiado!' : 'Copiar'}
+                    </span>
                   </button>
                 </div>
               );
@@ -165,9 +186,9 @@ export function AboutContactSection() {
           <a
             href={ABOUT_PROFILE.whatsappUrl}
             {...EXTERNAL_LINK}
-            className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-[var(--accent-primary)] px-5 py-3 text-sm font-semibold text-[var(--accent-primary-fg)] transition-colors duration-200 hover:bg-[var(--accent-hover)]"
+            className="motion-btn inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-[var(--accent-primary)] px-5 py-3 text-sm font-semibold text-[var(--accent-primary-fg)] hover:bg-[var(--accent-hover)]"
           >
-            <MessageCircle className="h-4 w-4" aria-hidden="true" />
+            <MessageCircle className="motion-icon-shift h-4 w-4" aria-hidden="true" />
             Chamar no WhatsApp
           </a>
 
