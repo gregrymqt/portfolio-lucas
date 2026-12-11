@@ -1,19 +1,70 @@
 <!doctype html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-theme="light">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Lucas Souza — Full Stack Developer &amp; SincroShop</title>
+    <title>Lucas Souza (@gregrymqt) — Engenheiro Full Stack &amp; Banco de Dados</title>
     <meta
       name="description"
-      content="Portfólio de Lucas Souza, engenheiro Full Stack (.NET 9, React, Cloud) e criador do SincroShop — copiloto de IA para cadastrar produtos na Nuvemshop."
+      content="Portfólio de Lucas Souza, Engenheiro Full Stack (.NET 9, React 19, TypeScript) e Banco de Dados (PostgreSQL RLS, SQL Server). Criador do SincroShop, GastroPDV e Bueiro Inteligente."
     />
-    <meta property="og:title" content="Lucas Souza — Full Stack Developer & SincroShop" />
+    <meta property="og:title" content="Lucas Souza — Engenheiro Full Stack & Banco de Dados" />
     <meta
       property="og:description"
-      content="Engenharia Full Stack sob medida e SincroShop: extraia produtos via URL, reescreva com IA para SEO e publique na Nuvemshop."
+      content="Desenvolvimento ponta a ponta com .NET 9, React 19, TypeScript, PostgreSQL (RLS) e SQL Server — da arquitetura do banco ao deploy em produção."
     />
     <meta property="og:type" content="website" />
+    <script>
+      (() => {
+        try {
+          const saved = localStorage.getItem('portfolio-theme');
+          const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+          const theme = saved === 'dark' || saved === 'light' ? saved : prefersDark ? 'dark' : 'light';
+          const root = document.documentElement;
+          root.setAttribute('data-theme', theme);
+          root.classList.toggle('dark', theme === 'dark');
+          root.style.colorScheme = theme;
+        } catch {
+          document.documentElement.setAttribute('data-theme', 'light');
+        }
+      })();
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Person",
+            "name": "Lucas Souza",
+            "alternateName": "gregrymqt",
+            "jobTitle": "Engenheiro Full Stack & Banco de Dados",
+            "email": "mailto:gregrymqtprogramador@gmail.com",
+            "url": "https://github.com/gregrymqt",
+            "sameAs": [
+              "https://github.com/gregrymqt",
+              "https://www.linkedin.com/in/lucas-vicente-dev/",
+              "https://app.sincroshop.com.br"
+            ],
+            "knowsAbout": [
+              ".NET 9",
+              "C#",
+              "React 19",
+              "TypeScript",
+              "PostgreSQL",
+              "SQL Server",
+              "Redis",
+              "RabbitMQ",
+              "Docker"
+            ]
+          },
+          {
+            "@type": "WebSite",
+            "name": "Portfólio Lucas Souza",
+            "inLanguage": "pt-BR"
+          }
+        ]
+      }
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link

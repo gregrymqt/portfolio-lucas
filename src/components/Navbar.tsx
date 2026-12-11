@@ -1,105 +1,168 @@
-import { useEffect, useState } from 'react';
-import { Menu, MessageCircle, X } from 'lucide-react';
-import { CONTACT_INFO, NAV_LINKS } from '../data/portfolio';
+import { useEffect, useRef, useState } from 'react';
+import type { MouseEvent } from 'react';
+import { Menu, MessageCircle, Moon, Sun, X } from 'lucide-react';
+import { NAV_LINKS, buildWhatsAppUrl } from '../services/portfolioData';
+import type { ThemeMode } from '../types/portfolio';
 
-export function Navbar() {
-  const [isOpen, setIsOpen] = useState(false);
+interface NavbarProps {
+  theme: ThemeMode;
+  onToggleTheme: () => void;
+}
+
+const WHATSAPP_MESSAGE =
+  'Olá Lucas! Vim pelo seu portfólio e gostaria de conversar sobre um projeto ou vaga.';
+
+const WHATSAPP_URL = buildWhatsAppUrl(WHATSAPP_MESSAGE);
+
+export function Navbar({ theme, onToggleTheme }: NavbarProps) {
+  const dialogRef = useRef<HTMLDialogElement>(null);
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const isDark = theme === 'dark';
 
   useEffect(() => {
-    if (!isOpen) return;
-
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') setIsOpen(false);
+    const desktopQuery = window.matchMedia('(min-width: 768px)');
+    const closeOnDesktop = () => {
+      if (desktopQuery.matches) {
+        dialogRef.current?.close();
+      }
     };
+    desktopQuery.addEventListener('change', closeOnDesktop);
+    return () => desktopQuery.removeEventListener('change', closeOnDesktop);
+  }, []);
 
-    window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [isOpen]);
+  const openMenu = () => {
+    dialogRef.current?.showModal();
+    setIsMenuOpen(true);
+  };
 
-  const closeMenu = () => setIsOpen(false);
+  const closeMenu = () => {
+    dialogRef.current?.close();
+  };
+
+  const handleBackdropClick = (event: MouseEvent<HTMLDialogElement>) => {
+    if (event.target === dialogRef.current) {
+      closeMenu();
+    }
+  };
 
   return (
-    <header className="sticky top-0 z-50 border-b border-[var(--border-subtle)] bg-[rgba(7,11,20,0.78)] backdrop-blur-md">
-      <div className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
-        <a
-          href="#inicio"
-          onClick={closeMenu}
-          className="flex shrink-0 flex-col leading-tight text-[var(--text-primary)]"
-        >
-          <span className="text-base font-semibold tracking-tight">{CONTACT_INFO.name}</span>
-          <span className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[var(--text-muted)]">
-            Full Stack Developer
+    <header className="sticky top-0 z-40 px-3 pt-3 sm:px-5 sm:pt-4 md:px-8">
+      <nav
+        aria-label="Navegação principal"
+        className="mx-auto flex max-w-6xl items-center justify-between gap-2 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-3 py-2 shadow-[var(--shadow-card)] sm:px-4"
+      >
+        <div className="flex min-w-0 flex-col leading-tight">
+          <span className="truncate text-sm font-bold text-[var(--text-primary)]">
+            Lucas Souza
           </span>
-        </a>
+          <span className="truncate text-xs text-[var(--text-muted)]">@gregrymqt</span>
+        </div>
 
-        <nav aria-label="Navegação principal" className="hidden items-center gap-1 md:flex">
+        <ul className="hidden items-center gap-1 md:flex">
           {NAV_LINKS.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              className="rounded-md px-3 py-2 text-sm font-medium text-[var(--text-secondary)] transition-colors hover:bg-white/5 hover:text-[var(--text-primary)]"
-            >
-              {link.label}
-            </a>
+            <li key={link.href}>
+              <a
+                href={link.href}
+                className="inline-flex min-h-9 items-center rounded-full px-3 py-2 text-sm font-medium text-[var(--text-secondary)] transition-colors duration-150 hover:bg-[var(--bg-pill)] hover:text-[var(--text-primary)]"
+              >
+                {link.label}
+              </a>
+            </li>
           ))}
-        </nav>
+        </ul>
 
-        <div className="hidden md:block">
-          <a
-            href={CONTACT_INFO.whatsappBase}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 rounded-lg bg-[var(--accent-primary)] px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-[var(--accent-hover)]"
+        <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
+          <button
+            type="button"
+            onClick={onToggleTheme}
+            aria-label={isDark ? 'Ativar tema claro' : 'Ativar tema escuro'}
+            title={isDark ? 'Ativar tema claro' : 'Ativar tema escuro'}
+            className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-secondary)] transition-colors duration-150 hover:bg-[var(--bg-pill)] hover:text-[var(--text-primary)]"
           >
-            <MessageCircle aria-hidden="true" className="size-4" />
+            {isDark ? (
+              <Sun className="h-4 w-4" aria-hidden="true" />
+            ) : (
+              <Moon className="h-4 w-4" aria-hidden="true" />
+            )}
+          </button>
+
+          <a
+            href={WHATSAPP_URL}
+            target="_blank"
+            rel="noreferrer noopener"
+            className="hidden items-center gap-2 rounded-full bg-[var(--accent-primary)] px-4 py-2.5 text-sm font-semibold text-[var(--accent-primary-fg)] transition-colors duration-150 hover:bg-[var(--accent-hover)] sm:inline-flex"
+          >
+            <MessageCircle className="h-4 w-4" aria-hidden="true" />
+            Falar comigo
+          </a>
+
+          <button
+            type="button"
+            onClick={openMenu}
+            aria-label="Abrir menu de navegação"
+            aria-haspopup="dialog"
+            aria-expanded={isMenuOpen}
+            className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-secondary)] transition-colors duration-150 hover:bg-[var(--bg-pill)] hover:text-[var(--text-primary)] md:hidden"
+          >
+            <Menu className="h-4 w-4" aria-hidden="true" />
+          </button>
+        </div>
+      </nav>
+
+      <dialog
+        ref={dialogRef}
+        aria-labelledby="mobile-menu-title"
+        onClose={() => setIsMenuOpen(false)}
+        onClick={handleBackdropClick}
+        className="fixed inset-x-3 top-3 m-0 w-auto max-w-none rounded-3xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-0 text-[var(--text-primary)] shadow-[var(--shadow-float)] backdrop:bg-black/50 open:animate-reveal md:hidden"
+      >
+        <div className="flex flex-col gap-4 p-4">
+          <div className="flex items-center justify-between gap-3">
+            <div className="flex flex-col leading-tight">
+              <span
+                id="mobile-menu-title"
+                className="text-sm font-bold text-[var(--text-primary)]"
+              >
+                Lucas Souza
+              </span>
+              <span className="text-xs text-[var(--text-muted)]">@gregrymqt</span>
+            </div>
+            <button
+              type="button"
+              onClick={closeMenu}
+              aria-label="Fechar menu de navegação"
+              className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-secondary)] transition-colors duration-150 hover:bg-[var(--bg-pill)] hover:text-[var(--text-primary)]"
+            >
+              <X className="h-4 w-4" aria-hidden="true" />
+            </button>
+          </div>
+
+          <ul className="flex flex-col gap-1">
+            {NAV_LINKS.map((link) => (
+              <li key={link.href}>
+                <a
+                  href={link.href}
+                  onClick={closeMenu}
+                  className="flex min-h-11 items-center rounded-full px-3 py-2.5 text-base font-medium text-[var(--text-secondary)] transition-colors duration-150 hover:bg-[var(--bg-pill)] hover:text-[var(--text-primary)]"
+                >
+                  {link.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+
+          <a
+            href={WHATSAPP_URL}
+            target="_blank"
+            rel="noreferrer noopener"
+            onClick={closeMenu}
+            className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-[var(--accent-primary)] px-4 py-3 text-sm font-semibold text-[var(--accent-primary-fg)] transition-colors duration-150 hover:bg-[var(--accent-hover)]"
+          >
+            <MessageCircle className="h-4 w-4" aria-hidden="true" />
             Falar comigo
           </a>
         </div>
-
-        <button
-          type="button"
-          onClick={() => setIsOpen((previous) => !previous)}
-          aria-expanded={isOpen}
-          aria-controls="mobile-nav"
-          aria-label={isOpen ? 'Fechar menu de navegação' : 'Abrir menu de navegação'}
-          className="inline-flex size-10 items-center justify-center rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-primary)] transition-colors hover:border-[var(--border-accent)] md:hidden"
-        >
-          {isOpen ? (
-            <X aria-hidden="true" className="size-5" />
-          ) : (
-            <Menu aria-hidden="true" className="size-5" />
-          )}
-        </button>
-      </div>
-
-      <div
-        id="mobile-nav"
-        hidden={!isOpen}
-        className="border-t border-[var(--border-subtle)] bg-[rgba(7,11,20,0.97)] px-4 pb-5 pt-3 md:hidden"
-      >
-        <nav aria-label="Navegação mobile" className="flex flex-col gap-1">
-          {NAV_LINKS.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              onClick={closeMenu}
-              className="rounded-md px-3 py-3 text-sm font-medium text-[var(--text-secondary)] transition-colors hover:bg-white/5 hover:text-[var(--text-primary)]"
-            >
-              {link.label}
-            </a>
-          ))}
-        </nav>
-        <a
-          href={CONTACT_INFO.whatsappBase}
-          target="_blank"
-          rel="noopener noreferrer"
-          onClick={closeMenu}
-          className="mt-3 inline-flex w-full items-center justify-center gap-2 rounded-lg bg-[var(--accent-primary)] px-4 py-3 text-sm font-semibold text-white transition-colors hover:bg-[var(--accent-hover)]"
-        >
-          <MessageCircle aria-hidden="true" className="size-4" />
-          Falar comigo no WhatsApp
-        </a>
-      </div>
+      </dialog>
     </header>
   );
 }
